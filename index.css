@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: #AEE8E1;
+    --secondary: #C7FFF1;
+    --accent: #D4AF37;
+    --background: #FAFEFF;
+    --text: #0E1E25;
+    --card-bg: rgba(255, 255, 255, 0.7);
+  }
+
+  * {
+    @apply border-primary/20;
+  }
+
+  body {
+    @apply bg-background text-text;
+    font-family: 'Lato', sans-serif;
+    background: linear-gradient(135deg, #FAFEFF 0%, #F0FCFF 100%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(174, 232, 225, 0.3);
+    box-shadow: 0 8px 32px rgba(14, 30, 37, 0.08);
+  }
+}
+
+

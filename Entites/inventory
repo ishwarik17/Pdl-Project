@@ -1,0 +1,59 @@
+{
+  "name": "Inventory",
+  "type": "object",
+  "properties": {
+    "item_name": {
+      "type": "string",
+      "description": "Inventory item name"
+    },
+    "quantity": {
+      "type": "number",
+      "description": "Current quantity"
+    },
+    "unit": {
+      "type": "string",
+      "description": "Unit of measurement (pcs, bottles, kg, etc.)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Sufficient",
+        "Low",
+        "Critical",
+        "Stable"
+      ],
+      "default": "Sufficient",
+      "description": "Stock status"
+    },
+    "supplier": {
+      "type": "string",
+      "description": "Supplier name"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Linens",
+        "Toiletries",
+        "Food & Beverage",
+        "Cleaning Supplies",
+        "Spa Products",
+        "Other"
+      ],
+      "description": "Item category"
+    },
+    "reorder_level": {
+      "type": "number",
+      "description": "Minimum quantity before reorder"
+    },
+    "last_restock": {
+      "type": "string",
+      "format": "date",
+      "description": "Last restocking date"
+    }
+  },
+  "required": [
+    "item_name",
+    "quantity",
+    "status"
+  ]
+}

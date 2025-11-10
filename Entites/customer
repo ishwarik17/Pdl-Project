@@ -1,0 +1,57 @@
+{
+  "name": "Customer",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string",
+      "description": "Customer full name"
+    },
+    "nationality": {
+      "type": "string",
+      "description": "Customer nationality/country"
+    },
+    "membership": {
+      "type": "string",
+      "enum": [
+        "Platinum",
+        "Gold",
+        "Silver",
+        "New Member"
+      ],
+      "default": "New Member",
+      "description": "Loyalty membership tier"
+    },
+    "total_stays": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of stays at the hotel"
+    },
+    "total_spent": {
+      "type": "number",
+      "default": 0,
+      "description": "Total amount spent"
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD",
+      "description": "Preferred currency"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Customer email"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Customer phone"
+    },
+    "preferences": {
+      "type": "string",
+      "description": "Guest preferences and notes"
+    }
+  },
+  "required": [
+    "full_name",
+    "nationality"
+  ]
+}

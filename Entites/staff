@@ -1,0 +1,55 @@
+{
+  "name": "Staff",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string",
+      "description": "Staff member full name"
+    },
+    "role": {
+      "type": "string",
+      "description": "Job role/position"
+    },
+    "nationality": {
+      "type": "string",
+      "description": "Staff nationality"
+    },
+    "location": {
+      "type": "string",
+      "default": "Maldives",
+      "description": "Work location"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Staff email"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Staff phone"
+    },
+    "department": {
+      "type": "string",
+      "enum": [
+        "Front Desk",
+        "Guest Relations",
+        "Culinary",
+        "Spa & Wellness",
+        "Maintenance",
+        "Housekeeping",
+        "Management"
+      ],
+      "description": "Department"
+    },
+    "hire_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of hire"
+    }
+  },
+  "required": [
+    "full_name",
+    "role",
+    "nationality"
+  ]
+}

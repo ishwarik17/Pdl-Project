@@ -1,0 +1,120 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Room {
+  id          Int       @id @default(autoincrement())
+  name        String
+  type        String
+  price       Decimal   @db.Decimal(10,2)
+  status      String    @default("available")
+  occupancy   Int       @default(2)
+  amenities   String?
+  description String?
+  images      Json      @default("[]")
+  bookings    Booking[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Customer {
+  id           Int        @id @default(autoincrement())
+  name         String
+  country      String?
+  email        String     @unique
+  phone        String?
+  loyaltyTier  String     @default("Standard")
+  totalSpent   Decimal    @default(0) @db.Decimal(12,2)
+  bookings     Booking[]
+  feedbacks    Feedback[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Booking {
+  id            Int       @id @default(autoincrement())
+  customer      Customer  @relation(fields: [customerId], references: [id])
+  customerId    Int
+  room          Room      @relation(fields: [roomId], references: [id])
+  roomId        Int
+  checkIn       DateTime
+  checkOut      DateTime
+  status        String    @default("pending")
+  paymentStatus String    @default("unpaid")
+  payments      Payment[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Staff {
+  id           Int       @id @default(autoincrement())
+  name         String
+  role         String
+  nationality  String?
+  department   String?
+  status       String     @default("active")
+  photoUrl     String?
+  schedule     Json?
+  payroll      Json?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Inventory {
+  id            Int       @id @default(autoincrement())
+  item          String
+  category      String
+  quantity      Int       @default(0)
+  supplier      String?
+  lastRestock   DateTime? 
+  criticalLevel Int       @default(10)
+  reorderHistory Json     @default("[]")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Payment {
+  id        Int       @id @default(autoincrement())
+  booking   Booking   @relation(fields: [bookingId], references: [id])
+  bookingId Int
+  amount    Decimal   @db.Decimal(12,2)
+  currency  String    @default("USD")
+  method    String
+  status    String    @default("pending")
+  createdAt DateTime  @default(now())
+}
+
+model Feedback {
+  id         Int       @id @default(autoincrement())
+  customer   Customer  @relation(fields: [customerId], references: [id])
+  customerId Int
+  rating     Int
+  message    String
+  createdAt  DateTime  @default(now())
+  resolved   Boolean   @default(false)
+  response   String?
+}
+
+model Settings {
+  id          Int      @id @default(autoincrement())
+  theme       String   @default("sea")
+  logoUrl     String?
+  contactInfo Json?
+  currency    String   @default("USD")
+  updatedAt   DateTime @updatedAt
+}

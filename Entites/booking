@@ -1,0 +1,60 @@
+{
+  "name": "Booking",
+  "type": "object",
+  "properties": {
+    "guest_name": {
+      "type": "string",
+      "description": "Guest full name"
+    },
+    "country": {
+      "type": "string",
+      "description": "Guest country"
+    },
+    "room_name": {
+      "type": "string",
+      "description": "Booked room name"
+    },
+    "check_in": {
+      "type": "string",
+      "format": "date",
+      "description": "Check-in date"
+    },
+    "check_out": {
+      "type": "string",
+      "format": "date",
+      "description": "Check-out date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Confirmed",
+        "Checked-In",
+        "Booked",
+        "Checked-Out",
+        "Pending",
+        "Cancelled"
+      ],
+      "default": "Pending",
+      "description": "Booking status"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Guest email"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Guest phone number"
+    },
+    "special_requests": {
+      "type": "string",
+      "description": "Special requests or notes"
+    }
+  },
+  "required": [
+    "guest_name",
+    "room_name",
+    "check_in",
+    "check_out"
+  ]
+}

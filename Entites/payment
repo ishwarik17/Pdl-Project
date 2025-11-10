@@ -1,0 +1,64 @@
+{
+  "name": "Payment",
+  "type": "object",
+  "properties": {
+    "transaction_id": {
+      "type": "string",
+      "description": "Unique transaction ID"
+    },
+    "guest_name": {
+      "type": "string",
+      "description": "Guest name"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Payment amount"
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD",
+      "description": "Currency code (USD, INR, EUR, JPY, etc.)"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "Credit Card",
+        "Debit Card",
+        "PayPal",
+        "Bank Transfer",
+        "Cash"
+      ],
+      "description": "Payment method"
+    },
+    "card_provider": {
+      "type": "string",
+      "description": "Card provider (Visa, Mastercard, HDFC, etc.)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Paid",
+        "Pending",
+        "Failed",
+        "Refunded"
+      ],
+      "default": "Pending",
+      "description": "Payment status"
+    },
+    "payment_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Payment date"
+    },
+    "booking_reference": {
+      "type": "string",
+      "description": "Associated booking reference"
+    }
+  },
+  "required": [
+    "guest_name",
+    "amount",
+    "currency",
+    "payment_method"
+  ]
+}

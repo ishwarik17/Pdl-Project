@@ -1,0 +1,59 @@
+{
+  "name": "Room",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Room name"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Villa",
+        "Suite",
+        "Deluxe",
+        "Garden View"
+      ],
+      "description": "Room type category"
+    },
+    "price": {
+      "type": "number",
+      "description": "Price per night in USD"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Available",
+        "Booked",
+        "Maintenance"
+      ],
+      "default": "Available",
+      "description": "Current room status"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "Room image URL"
+    },
+    "amenities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of room amenities"
+    },
+    "capacity": {
+      "type": "number",
+      "description": "Maximum occupancy"
+    },
+    "description": {
+      "type": "string",
+      "description": "Room description"
+    }
+  },
+  "required": [
+    "name",
+    "type",
+    "price",
+    "status"
+  ]
+}

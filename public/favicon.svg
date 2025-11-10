@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="goldPearl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6E7B3"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#B8941F"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#shadow)">
+    <path d="M50 10 C30 10, 15 25, 15 45 C15 60, 25 70, 35 75 C40 80, 45 85, 50 90 C55 85, 60 80, 65 75 C75 70, 85 60, 85 45 C85 25, 70 10, 50 10 Z" fill="url(#goldPearl)" stroke="#B8941F" stroke-width="1.5"/>
+    <path d="M50 15 C35 15, 20 28, 20 45 C20 58, 28 66, 38 70 M50 15 C65 15, 80 28, 80 45 C80 58, 72 66, 62 70" fill="none" stroke="#C9A235" stroke-width="1" opacity="0.6"/>
+  </g>
+</svg>
